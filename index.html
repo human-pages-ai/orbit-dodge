@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Orbit</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0a0a0a; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+</style>
+    <meta name="fc:miniapp" content='{"version":"1","imageUrl":"https://humanpages.ai/orbit-dodge/preview.png","button":{"title":"Play Orbit","action":{"type":"launch_frame","name":"Orbit","url":"https://humanpages.ai/orbit-dodge/","splashImageUrl":"https://humanpages.ai/orbit-dodge/icon.png","splashBackgroundColor":"#0a0a0a"}}}' />
+    <meta property="og:title" content="Orbit — LastTokens" />
+    <meta property="og:description" content="Reverse orbit to dodge obstacles" />
+    <meta property="og:image" content="https://humanpages.ai/orbit-dodge/preview.png" />
+    <meta property="og:type" content="website" />
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="game.js"></script>
+
+    <!-- Farcaster Mini App SDK -->
+    <script type="module">
+      import { sdk } from 'https://esm.sh/@farcaster/miniapp-sdk';
+      // Signal ready to dismiss splash screen
+      sdk.actions.ready().catch(() => {});
+      // Expose for optional use (share scores, etc)
+      window.farcasterSDK = sdk;
+    </script>
+</body>
+</html>
